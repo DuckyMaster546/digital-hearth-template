@@ -1,0 +1,316 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * Digital Hearth design system — warm frost storybook.
+ * Cormorant Garamond display + Manrope body, warm rose / candlelight palette,
+ * glass cards on a soft warm-white field.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --radius: 1.5rem;
+
+  /* surfaces (themable) */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-bg-solid: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-shadow: 0 24px 60px -30px rgba(139, 74, 74, 0.15);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  /* palette */
+  --ink: #3d2b2b;
+  --mute: #8e7474;
+  --frost: #fff9f5;
+  --frost-2: #f9ebe5;
+  --brand: #d48c8c;
+  --brand-deep: #8b4a4a;
+  --accent: #e6b37e;
+  --accent-soft: #faf0e6;
+  --line: #e8d5d0;
+
+  /* shadcn semantic tokens */
+  --background: #fff9f5;
+  --foreground: #3d2b2b;
+  --card: #ffffff;
+  --card-foreground: #3d2b2b;
+  --popover: #ffffff;
+  --popover-foreground: #3d2b2b;
+  --primary: #8b4a4a;
+  --primary-foreground: #fff9f5;
+  --secondary: #f9ebe5;
+  --secondary-foreground: #3d2b2b;
+  --muted: #f9ebe5;
+  --muted-foreground: #8e7474;
+  --accent-bg: #faf0e6;
+  --accent-foreground: #8b4a4a;
+  --destructive: #b4453f;
+  --destructive-foreground: #fff9f5;
+  --border: #e8d5d0;
+  --input: #e8d5d0;
+  --ring: #d48c8c;
+}
+
+.dark {
+  --ink: #f4e8e6;
+  --mute: #b49b9b;
+  --frost: #17100f;
+  --frost-2: #241919;
+  --brand: #d48c8c;
+  --brand-deep: #eaadad;
+  --accent: #e6b37e;
+  --accent-soft: #2b1f1b;
+  --line: #3a2a29;
+
+  /* Tailwind's literal white is remapped so existing surfaces darken. */
+  --color-white: #251a1a;
+
+  --glass-bg: rgba(45, 31, 31, 0.62);
+  --glass-bg-solid: rgba(37, 26, 26, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --background: #17100f;
+  --foreground: #f4e8e6;
+  --card: #241919;
+  --card-foreground: #f4e8e6;
+  --popover: #241919;
+  --popover-foreground: #f4e8e6;
+  --primary: #eaadad;
+  --primary-foreground: #17100f;
+  --secondary: #2b1f1f;
+  --secondary-foreground: #f4e8e6;
+  --muted: #2b1f1f;
+  --muted-foreground: #b49b9b;
+  --accent-bg: #2b1f1b;
+  --accent-foreground: #eaadad;
+  --destructive: #e0736c;
+  --destructive-foreground: #17100f;
+  --border: #3a2a29;
+  --input: #3a2a29;
+  --ring: #d48c8c;
+}
+
+/* The cinematic surprise is always a dark stage with true-white type. */
+.cinema-stage {
+  --color-white: #ffffff;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-frost: var(--frost);
+  --color-frost-2: var(--frost-2);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 12px);
+  --radius-md: calc(var(--radius) - 8px);
+  --radius-lg: calc(var(--radius) - 4px);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--frost);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 28%, transparent);
+  }
+}
+
+/* ---------- surfaces ---------- */
+@utility glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  backdrop-filter: blur(18px);
+}
+
+@utility glass-solid {
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+}
+
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 70%
+    );
+    mix-blend-mode: screen;
+    animation: sheen 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@utility warm-gradient {
+  background: linear-gradient(150deg, #8b4a4a 0%, #d48c8c 45%, #e6b37e 130%);
+}
+
+@utility hairline {
+  outline: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  outline-offset: -1px;
+}
+
+/* ---------- motion ---------- */
+@keyframes floatA {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -30px) scale(1.12);
+  }
+}
+@keyframes floatB {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-50px, 25px) scale(1.08);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(20px, 15px);
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  60%,
+  100% {
+    transform: translateX(220%);
+  }
+}
+@keyframes ringPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes flashOut {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes printOut {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@utility animate-float-a {
+  animation: floatA 18s ease-in-out infinite;
+}
+@utility animate-float-b {
+  animation: floatB 22s ease-in-out infinite;
+}
+@utility animate-drift {
+  animation: drift 26s ease-in-out infinite;
+}
+@utility animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility animate-ring-pulse {
+  animation: ringPulse 5s ease-in-out infinite;
+}
+
+/* reveal-on-scroll */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
